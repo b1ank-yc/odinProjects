@@ -162,7 +162,17 @@ function renderBoard(array, p1_name, p2_name) {
     });
   };
 
-  return { updateBoard, cells };
+  const paintCell = (ind, color) => {
+    cells[ind].style.backgroundColor = color;
+  };
+
+  const restoreCellColor = () => {
+    cells.forEach(cell => {
+      cell.style.backgroundColor = '#1C1F26';
+    });
+  }
+
+  return { updateBoard, cells, paintCell, restoreCellColor };
 }
 
 
@@ -224,15 +234,20 @@ function controllerUI() {
               if (Array.isArray(cond)) {
                 p1.addScore();
                 renderedBoard.updateBoard();
+                renderedBoard.paintCell(currentCell, 'green');
                 roundFinished = true;
                 p1_score_elem.textContent = p1.getScore();
+                currentPlayer = 1;
                  // DELETE
               } else if (cond === 'draw') {
                 renderedBoard.updateBoard();
+                renderedBoard.paintCell(currentCell, 'green');
                 roundFinished = true;
+                currentPlayer = 1;
                                              // DELETE
               } else if (cond === false) {
                 renderedBoard.updateBoard();
+                renderedBoard.paintCell(currentCell, 'green');
               }
             }
           } else if (currentPlayer === 2 && roundFinished !== true) {
@@ -245,15 +260,20 @@ function controllerUI() {
               if (Array.isArray(cond)) {
                 p2.addScore();
                 renderedBoard.updateBoard();
+                renderedBoard.paintCell(currentCell, 'red');
                 roundFinished = true;
                 p2_score_elem.textContent = p2.getScore();
+                currentPlayer = 2;
                   // DELETE
               } else if (cond === 'draw') {
                 renderedBoard.updateBoard();
+                renderedBoard.paintCell(currentCell, 'red');
                 roundFinished = true;
+                currentPlayer = 2;
                                               // DELETE
               } else if (cond === false) {
                 renderedBoard.updateBoard();
+                renderedBoard.paintCell(currentCell, 'red');
               }
             };
           };
@@ -265,6 +285,7 @@ function controllerUI() {
           clearBoard(gameBoard.getBoard());
           renderedBoard.updateBoard();
           roundFinished = false;
+          renderedBoard.restoreCellColor();
         }
       });
 
