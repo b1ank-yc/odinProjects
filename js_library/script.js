@@ -35,13 +35,14 @@ function updateInfo() {
     unreadBooks.textContent = neg;
 }
 
-function Book(title, author, pages, genre, state) {
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.genre = genre;
-    this.state = state;
-
+class Book {
+    constructor(title, author, pages, genre, state) {
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.genre = genre;
+        this.state = state;
+    }
 }
 
 function addBookToLibrary(title, author, pages, genre, state) {
@@ -167,12 +168,12 @@ function renderBooks(array) {
 
 _window_confirm.addEventListener('click', function() {
     const progress = document.querySelector('input[name="radio"]:checked');
-    if (title.value && author.value && genre.value && pages.value && progress.value) {
+    if (title.value && author.value && pages.value && genre.value && progress.value) {
         addBookToLibrary(
             title.value,
             author.value,
-            genre.value,
             pages.value,
+            genre.value,
             progress.value
         );
         
@@ -185,8 +186,8 @@ _window_confirm.addEventListener('click', function() {
 addBook.addEventListener('click', function() {
     title.value = '';
     author.value = '';
-    genre.value = '';
     pages.value = '';
+    genre.value = '';
     _window.showModal();
 });
 
