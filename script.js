@@ -1,19 +1,24 @@
-class MyClass {
-  prop = value; // property
+// class MyClass {
+//   prop = value; // property
 
-  constructor(...) { // constructor
-    // ...
-  }
+//   constructor(...) { // constructor
+//     // ...
+//   }
 
-  method(...) {} // method
+//   method(...) {} // method
 
-  get something(...) {} // getter method
-  set something(...) {} // setter method
+//   get something(...) {} // getter method
+//   set something(...) {} // setter method
 
-  [Symbol.iterator]() {} // method with computed name (symbol here)
+//   [Symbol.iterator]() {} // method with computed name (symbol here)
   // ...
-}
+//}
 
 // MyClass is technically a function (the one that we provide as constructor),
 // while methods, getters and setters are written to MyClass.prototype.
 
+import { users, addUser } from "./js_export.js";
+
+addUser("Black");
+
+console.log(users);
